@@ -236,3 +236,9 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* Shown for a moment when a page is opened directly and its screen is still downloading. */
+.route-loading {
+  min-height: 100vh;
+  background: var(--paper);
+}
