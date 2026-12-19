@@ -1,0 +1,236 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.art {
+  position: relative;
+  padding: 18px 18px 10px;
+  background: var(--paper-deep);
+  border-bottom: 2px dashed var(--rule-soft);
+}
+
+.art svg {
+  width: 100%;
+  max-width: 190px;
+  margin: 0 auto;
+  transform-origin: 50% 90%;
+  transition: transform 260ms var(--ease-spring);
+}
+
+/* The packet wiggles on hover, like it is being picked off the shelf. */
+.card:hover .art svg {
+  transform: rotate(-4deg) translateY(-4px);
+}
+
+.stamp {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--chilli);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 0.9;
+  transform: rotate(-12deg);
+  border: 2px dashed rgba(255, 255, 255, 0.7);
+  outline: 2px solid var(--chilli);
+}
+
+.stamp small {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+
+.wish {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.wished {
+  color: var(--chilli);
+}
+
+.wish:hover {
+  background: var(--chilli-tint);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 14px 16px;
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.name {
+  font-size: 1.2rem;
+  font-weight: 750;
+  font-stretch: 85%;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink);
+}
+
+.rating svg {
+  color: var(--haldi);
+  filter: drop-shadow(0 0 0.5px var(--ink));
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.price strong {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.price s {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+
+.off {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.add {
+  flex: 0 0 auto;
+}
+
+.inBag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--haldi-tint);
+  border: 1px solid var(--ink);
+}
+
+@media (max-width: 420px) {
+  .art {
+    padding: 14px 10px 8px;
+  }
+  .stamp {
+    width: 44px;
+    height: 44px;
+    font-size: 0.85rem;
+  }
+  .body {
+    padding: 12px 10px 14px;
+  }
+  .name {
+    font-size: 1.05rem;
+  }
+  .add {
+    width: 100%;
+  }
+}
+
+/* Skeleton loader */
+.skeleton {
+  box-shadow: none;
+  border-color: var(--rule-soft);
+}
+
+.skeleton:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.shimmerArt,
+.shimmerLine {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--paper-deep) 0%, #f7f0e1 50%, var(--paper-deep) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.shimmerArt {
+  aspect-ratio: 200 / 250;
+  max-width: 190px;
+  margin: 0 auto;
+}
+
+.shimmerLine {
+  height: 14px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,38 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--haldi-tint);
+}
+
+.btn:disabled {
+  color: var(--ink-faint);
+}
+
+.value {
+  min-width: 28px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.sm .btn {
+  width: 40px;
+  height: 40px;
+}
