@@ -5,7 +5,7 @@ import { Checkout } from './screens/Checkout'
 import { Coupons } from './screens/Coupons'
 import { Listing } from './screens/Listing'
 import { NotFound } from './screens/NotFound'
-import { Placeholder } from './screens/Placeholder'
+import { Success } from './screens/Success'
 
 export const router = createBrowserRouter([
   {
@@ -15,7 +15,7 @@ export const router = createBrowserRouter([
       { path: 'bag', element: <Bag /> },
       { path: 'bag/coupons', element: <Coupons /> },
       { path: 'checkout', element: <Checkout /> },
-      { path: 'order/:orderId', element: <Placeholder title="Order placed" /> },
+      { path: 'order/:orderId', element: <Success /> },
       { path: '*', element: <NotFound /> },
     ],
   },
