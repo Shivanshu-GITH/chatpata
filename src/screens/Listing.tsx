@@ -134,6 +134,7 @@ export function Listing() {
         </div>
       </section>
 
+      <h2 className="visually-hidden">Snacks</h2>
       <p className={styles.resultCount} aria-live="polite">
         {products === null ? 'Loading snacks…' : `${visible.length} ${visible.length === 1 ? 'snack' : 'snacks'}`}
       </p>

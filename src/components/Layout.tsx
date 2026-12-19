@@ -20,7 +20,7 @@ export function Layout() {
         Skip to content
       </a>
       <Header />
-      <div className={styles.ticker} aria-label="Current offers">
+      <section className={styles.ticker} aria-label="Current offers">
         <p className="visually-hidden">{OFFERS.join('. ')}</p>
         <div className={styles.tickerTrack} aria-hidden="true">
           {[...OFFERS, ...OFFERS].map((offer, i) => (
@@ -29,7 +29,7 @@ export function Layout() {
             </span>
           ))}
         </div>
-      </div>
+      </section>
       <main id="main" className={styles.main} tabIndex={-1}>
         <Outlet />
       </main>
@@ -50,9 +50,10 @@ function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.headerInner}>
-        <Link to="/" className={styles.logo} aria-label="Chatpata, go to all snacks">
+        <Link to="/" className={styles.logo}>
           <span className={styles.logoWord}>
             Chatpata<span className={styles.logoDot}>.</span>
+            <span className="visually-hidden"> All snacks</span>
           </span>
           <span className={`${styles.logoHindi} hindi`} aria-hidden="true">
             चटपटा
@@ -63,12 +64,13 @@ function Header() {
           to="/bag"
           className={styles.bag}
           aria-current={pathname === '/bag' ? 'page' : undefined}
-          aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
         >
           <BagIcon />
           <span className={styles.bagLabel}>Bag</span>
-          <span className={`${styles.count} ${bump ? styles.bump : ''}`} aria-hidden="true">
+          {/* The visible label and count are the link's name: "Bag 4 items". */}
+          <span className={`${styles.count} ${bump ? styles.bump : ''}`}>
             {count}
+            <span className="visually-hidden"> {count === 1 ? 'item' : 'items'}</span>
           </span>
         </Link>
       </div>

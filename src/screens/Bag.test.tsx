@@ -66,7 +66,7 @@ describe('Bag screen', () => {
       ],
     })
     renderBag()
-    await userEvent.click(screen.getByRole('button', { name: 'Remove Bikaneri Bhujia, 200 g from bag' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Remove: Bikaneri Bhujia, 200 g' }))
     expect(useBag.getState().lines).toHaveLength(1)
     await userEvent.click(screen.getByRole('button', { name: 'Undo' }))
     expect(useBag.getState().lines.map((l) => l.productId)).toEqual(['bikaneri-bhujia', 'masala-chai'])

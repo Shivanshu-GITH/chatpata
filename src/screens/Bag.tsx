@@ -115,7 +115,8 @@ export function Bag() {
             </div>
           </div>
 
-          <ul className={styles.items} aria-label="Items in your bag">
+          <h2 className="visually-hidden">Items in your bag</h2>
+          <ul className={styles.items}>
             {totals.items.map((item) => {
               const { productId, variantId } = item.line
               const name = `${item.product.name} (${item.variant.label})`
@@ -254,8 +255,8 @@ function SavedList({
             <PacketArt art={p.art} brand={p.brand} name={p.name} />
             <p className={styles.savedName}>{p.name}</p>
             <div className={styles.savedActions}>
-              <button type="button" className="btn btn-dark" onClick={() => onMove(p)} aria-label={`Move ${p.name} to bag`}>
-                Move to bag
+              <button type="button" className="btn btn-dark" onClick={() => onMove(p)}>
+                Move to bag<span className="visually-hidden">: {p.name}</span>
               </button>
               <button type="button" className={styles.unsave} onClick={() => onRemove(p.id)} aria-label={`Remove ${p.name} from saved for later`}>
                 <CloseIcon size={18} />

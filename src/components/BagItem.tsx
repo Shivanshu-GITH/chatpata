@@ -57,11 +57,11 @@ export function BagItem({ item, onQty, onVariant, onRemove, onSaveForLater }: Pr
       </div>
 
       <div className={styles.actions}>
-        <button type="button" className={styles.link} onClick={onSaveForLater} aria-label={`Save ${label} for later`}>
-          <HeartIcon size={16} /> Save for later
+        <button type="button" className={styles.link} onClick={onSaveForLater}>
+          <HeartIcon size={16} /> Save for later<span className="visually-hidden">: {label}</span>
         </button>
-        <button type="button" className={`${styles.link} ${styles.remove}`} onClick={onRemove} aria-label={`Remove ${label} from bag`}>
-          Remove
+        <button type="button" className={`${styles.link} ${styles.remove}`} onClick={onRemove}>
+          Remove<span className="visually-hidden">: {label}</span>
         </button>
       </div>
     </li>
