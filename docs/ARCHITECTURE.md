@@ -31,6 +31,11 @@ and display values; they never calculate prices.
 Defined in [`src/router.tsx`](../src/router.tsx). Every route renders inside `Layout`, which provides
 the header with the bag count, the offers ticker, the footer and the toast area.
 
+The listing is bundled with the app because it's the landing page. The other screens use the
+router's `lazy` option, so each is downloaded the first time it's opened. If any screen throws while
+rendering, the route's `errorElement` shows `ErrorPage`, which offers a reload or clears saved data
+and starts over.
+
 | Path | Screen | Notes |
 | --- | --- | --- |
 | `/` | `Listing` | Search, category and sort are read from `?q=`, `?cat=`, `?sort=` |

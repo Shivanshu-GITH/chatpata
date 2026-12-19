@@ -150,7 +150,7 @@ Open http://localhost:5173.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the dev server with hot reload. |
-| `npm test` | Run all tests once (81 tests in 10 files). |
+| `npm test` | Run all tests once (88 tests in 12 files). |
 | `npm run test:watch` | Run tests in watch mode. |
 | `npm run lint` | Lint with oxlint. |
 | `npm run build` | Type-check, then build to `dist/`. |
@@ -216,12 +216,18 @@ that snapshot, so it still works after the bag is cleared or the page is reloade
 
 ## Quality
 
-- **81 automated tests** across business rules (pricing, coupons, payments, checkout), the bag store,
-  and four of the five screens. See [docs/TESTING.md](docs/TESTING.md).
+- **88 automated tests** across business rules (pricing, coupons, payments, checkout), the bag store,
+  all five screens and the crash page. See [docs/TESTING.md](docs/TESTING.md).
 - Strict TypeScript, and lint clean.
 - Accessibility: every input has a label, errors are linked to their fields, focus rings are visible,
   tap targets are at least 44px, toasts are announced, and motion respects `prefers-reduced-motion`.
-- Responsive layouts checked in the browser at phone and laptop widths.
+  An [axe](https://github.com/dequelabs/axe-core) audit of every screen and state (open sheet, forms,
+  errors, empty bag) reports no violations; text colours meet WCAG AA contrast.
+- Responsive layouts checked at 360px and 1440px with no sideways scrolling.
+- Only the listing ships in the first download (about 114 kB gzipped, mostly React). The bag, coupons,
+  checkout and success screens load when first opened (2–7 kB each).
+- If a screen ever crashes, a friendly error page offers a reload or a clean start instead of a blank
+  page.
 
 ---
 
@@ -239,11 +245,9 @@ The app is a static site. Any static host works.
 
 - No backend: the catalogue, coupons, addresses and payments are all mocked.
 - Only the most recent order is kept, so older order links show a friendly "can't show this order" page.
-- The production build is one JavaScript bundle (about 126 kB gzipped). Splitting it per screen would
-  speed up the first load.
-- The listing screen's sort, search and filter logic is tested, but the screen itself has no
-  component test yet.
-- Accessibility has been checked by hand, not yet with an automated auditor such as axe.
+- Accessibility has been audited with axe (no violations on any screen) and checked by keyboard, but
+  not yet tested end to end with a screen reader such as NVDA or TalkBack.
+- There's no end-to-end browser test of the full flow yet; screens are tested one at a time.
 
 More in [docs/THOUGHT_PROCESS.md](docs/THOUGHT_PROCESS.md#what-id-improve-with-more-time).
 

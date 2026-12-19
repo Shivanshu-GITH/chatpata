@@ -1,6 +1,6 @@
 .item {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 76px minmax(0, 1fr);
   grid-template-areas:
     'thumb info'
     'thumb controls'
@@ -70,6 +70,9 @@
 }
 
 .variant select {
+  /* Shrink below the longest option's width instead of pushing out of the card. */
+  min-width: 0;
+  flex: 0 1 auto;
   min-height: 40px;
   max-width: 100%;
   padding: 0 10px;

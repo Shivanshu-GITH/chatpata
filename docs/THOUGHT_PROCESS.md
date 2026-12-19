@@ -73,7 +73,9 @@ rollovers, without mocking the clock.
   for free, at the cost of slightly less control over animation.
 - **Only the latest order is kept.** Enough for the success screen. An order history would need a
   backend or a larger local store.
-- **One JavaScript bundle.** Simple to build and deploy; I'd split it per route next (see below).
+- **The listing loads up front, the rest on demand.** The landing page is in the first download, so it
+  appears without a second request; the other four screens are fetched the first time they're opened.
+  The cost is a brief blank moment when one of those pages is opened directly by URL.
 - **Delivery starts tomorrow.** The snacks are "packed fresh", so there are no same-day slots. That
   keeps slot logic simple, but a real store would want same-day cut-off times.
 
@@ -91,12 +93,11 @@ rollovers, without mocking the clock.
 
 ## What I'd improve with more time
 
-1. **Accessibility audit.** Run axe on every screen and test with NVDA and TalkBack. The basics are in
-   place (labels, focus, live regions, tap targets), but I haven't verified them with a screen reader
-   end to end.
-2. **Performance.** Lazy-load each route, subset the fonts (the Devanagari font is the largest asset),
-   and measure with Lighthouse on a mid-range phone.
-3. **Listing screen tests** and an end-to-end test (Playwright) for the full flow, listing to success.
+1. **Screen reader testing.** axe reports no violations, but I'd still walk the whole flow with NVDA
+   and TalkBack, because an automated audit can't judge whether the experience makes sense.
+2. **Performance.** Measure with Lighthouse on a mid-range phone, and load only the Devanagari letters
+   the app actually uses.
+3. **An end-to-end test** (Playwright) for the full flow, listing to success, in a real browser.
 4. **Product images that move.** A hover tilt and a swipeable back-of-pack view on the cards.
 5. **A real backend:** products, coupons and stock from an API, server-side coupon validation, and a
    real payment gateway in test mode.

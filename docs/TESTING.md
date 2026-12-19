@@ -5,7 +5,7 @@ npm test             # run everything once
 npm run test:watch   # re-run on save
 ```
 
-**81 tests in 10 files**, run with [Vitest](https://vitest.dev) in a jsdom browser environment.
+**88 tests in 12 files**, run with [Vitest](https://vitest.dev) in a jsdom browser environment.
 Screen tests use [Testing Library](https://testing-library.com) and find elements the way a person
 would: by role, label and visible text.
 
@@ -22,6 +22,8 @@ would: by role, label and visible text.
 | `screens/Bag.test.tsx` | 5 | Empty state, price breakdown and delivery nudge, totals updating with quantity, coupon that stopped applying, remove and undo |
 | `screens/Coupons.test.tsx` | 5 | Available / unavailable split with reasons, apply and return to bag, typed-code errors, already-applied code, terms toggle |
 | `screens/Checkout.test.tsx` | 8 | Empty-bag redirect, Pay disabled until valid, UPI validation then decline then success, card brand detection and auto-advance, saved card CVV, COD limit, remembered method, adding an address |
+| `screens/Listing.test.tsx` | 6 | Loading every product, price sort, category filter, filters read from the URL, empty search and reset, adding a variant (sold-out disabled) |
+| `screens/ErrorPage.test.tsx` | 1 | A crashing screen is replaced by the recovery page with its error details |
 | `screens/Success.test.tsx` | 5 | Order facts and delivery date, COD wording, Continue shopping clears the bag, share fallback to clipboard, unknown order link |
 
 ## How the tests are written
@@ -38,10 +40,12 @@ would: by role, label and visible text.
 
 - The mock payment processor has no unit test of its own; its approve and decline rules run in
   `Checkout.test.tsx`.
-- The **listing screen** as a whole. Its search, filter and sort logic is covered in
-  `catalog.test.ts`.
 - Visual layout and animation. These are checked by hand (below).
-- An automated accessibility audit (for example with axe).
+- The full flow in a real browser (an end-to-end test). Each screen is tested on its own.
+- Accessibility is audited with axe by hand in the browser, not in the test suite.
+
+jsdom doesn't support `<dialog>.showModal()` yet, so `src/test/setup.ts` adds a small stand-in that
+opens and closes the dialog. Real browsers use their own.
 
 ## Manual QA checklist
 
