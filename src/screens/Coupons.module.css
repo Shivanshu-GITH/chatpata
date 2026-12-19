@@ -1,0 +1,141 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.back {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
+.title {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 800;
+  font-stretch: 72%;
+}
+
+.context {
+  color: var(--ink-soft);
+}
+
+.context strong {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--haldi-tint);
+}
+
+.formLabel {
+  font-weight: 750;
+}
+
+.formRow {
+  display: flex;
+  gap: 8px;
+}
+
+.formRow input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.formRow input::placeholder {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-faint);
+}
+
+.formRow input[aria-invalid='true'] {
+  border-color: var(--chilli);
+  background: #fff6f3;
+}
+
+.error {
+  display: flex;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #a12a17;
+}
+
+.error::before {
+  content: '!';
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--chilli);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 80%;
+}
+
+.sectionTitle span {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.none {
+  padding: 14px 16px;
+  border: 2px dashed var(--rule-soft);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+}
