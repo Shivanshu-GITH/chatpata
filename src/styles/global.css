@@ -31,6 +31,8 @@
   --shadow-sm: 2px 2px 0 var(--ink);
   --footer-h: 40px;
   --header-h: 64px;
+  /* Height of the sticky pay/checkout bar shown on phones (0 on wide screens). */
+  --sticky-bar-h: 0px;
   --page-max: 1240px;
   --gutter: clamp(14px, 3.5vw, 32px);
 
@@ -38,6 +40,12 @@
   --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
 
   color-scheme: light;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --sticky-bar-h: 72px;
+  }
 }
 
 *,

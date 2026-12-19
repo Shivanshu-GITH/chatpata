@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { MAX_QTY, computeTotals, resolveLines } from '../domain/pricing'
+import { MAX_QTY, computeTotals, couponOptions, resolveLines } from '../domain/pricing'
 import type { BagLine } from '../domain/types'
 
 // The bag is the one piece of state every screen shares. It is saved to
@@ -136,4 +136,12 @@ export function useTotals() {
 
 export function useItemCount() {
   return useBag((s) => s.lines.reduce((n, l) => n + l.qty, 0))
+}
+
+/** Every coupon, split into usable and not, for the current bag. */
+export function useCouponOptions() {
+  const totals = useTotals()
+  // Reads the clock on purpose: coupon expiry depends on today's date.
+  // oxlint-disable-next-line react/purity
+  return useMemo(() => couponOptions(totals.items, new Date()), [totals.items])
 }
