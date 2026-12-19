@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Bag } from './screens/Bag'
+import { Checkout } from './screens/Checkout'
 import { Coupons } from './screens/Coupons'
 import { Listing } from './screens/Listing'
 import { NotFound } from './screens/NotFound'
@@ -13,7 +14,8 @@ export const router = createBrowserRouter([
       { index: true, element: <Listing /> },
       { path: 'bag', element: <Bag /> },
       { path: 'bag/coupons', element: <Coupons /> },
-      { path: 'checkout', element: <Placeholder title="Checkout" /> },
+      { path: 'checkout', element: <Checkout /> },
+      { path: 'order/:orderId', element: <Placeholder title="Order placed" /> },
       { path: '*', element: <NotFound /> },
     ],
   },

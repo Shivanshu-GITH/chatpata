@@ -1,0 +1,307 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: calc(var(--sticky-bar-h) + 16px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.back {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
+.title {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 800;
+  font-stretch: 72%;
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 32px;
+  }
+
+  .side {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+    gap: 16px;
+    /* Taller than the screen on short laptops: the panel scrolls on its own
+       and the Pay block stays pinned to its bottom edge. */
+    max-height: calc(100vh - var(--header-h) - var(--footer-h) - 40px);
+    overflow-y: auto;
+    padding: 4px 8px 0 4px;
+    margin: -4px -8px 0 -4px;
+  }
+
+  .desktopPay {
+    position: sticky;
+    bottom: 0;
+    padding: 12px 0;
+    background: var(--paper);
+    box-shadow: 0 -10px 12px -8px rgba(27, 20, 16, 0.18);
+  }
+
+  /* Long bags scroll inside the list, so the Pay button never leaves the screen. */
+  .itemList {
+    max-height: min(30vh, 220px);
+    overflow-y: auto;
+  }
+}
+
+/* ---- Order items ---- */
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.itemsHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.itemsTitle {
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+.edit {
+  font-weight: 650;
+  font-size: 0.9rem;
+  text-underline-offset: 3px;
+}
+
+.itemList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.thumb {
+  width: 34px;
+}
+
+.itemName {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.itemMeta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.itemPrice {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.eta {
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--rule-soft);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.eta strong {
+  color: var(--mint);
+}
+
+/* ---- Pay ---- */
+
+.desktopPay {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .desktopPay {
+    display: flex;
+  }
+}
+
+.secure {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.blocker {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.failure {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 2px solid var(--chilli);
+  border-radius: var(--radius-sm);
+  background: var(--chilli-tint);
+  color: #8d2414;
+  font-size: 0.9rem;
+  animation: shake 360ms var(--ease-out);
+}
+
+.failure button {
+  align-self: flex-start;
+}
+
+.failureCompact {
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.failureCompact p {
+  flex: 1;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Sticky bar on phones ---- */
+
+.stickyBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--footer-h);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px var(--gutter);
+  background: var(--card);
+  border-top: 2px solid var(--ink);
+  box-shadow: 0 -6px 18px rgba(27, 20, 16, 0.12);
+}
+
+@media (min-width: 900px) {
+  .stickyBar {
+    display: none;
+  }
+}
+
+.sheet {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 4px 4px 8px;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.barRow :global(.btn) {
+  flex: 1 1 auto;
+  max-width: 260px;
+}
+
+.barTotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.barAmount {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.barLink {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+}

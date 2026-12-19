@@ -3,7 +3,8 @@ import { DELIVERY_FEE, type Totals } from '../domain/pricing'
 import styles from './PriceSummary.module.css'
 
 interface Props {
-  totals: Totals
+  /** Live totals, or the frozen copy saved with an order. */
+  totals: Omit<Totals, 'items'>
   /** Heading shown above the rows. */
   title?: string
   /** Label for the last row, e.g. "Amount payable" or "Amount paid". */
