@@ -1,0 +1,66 @@
+import type { Coupon } from '../domain/types'
+
+export const COUPONS: Coupon[] = [
+  {
+    code: 'PEHLIBITE',
+    title: '₹100 off your first bag',
+    description: 'A flat ₹100 off to say hello.',
+    rule: { kind: 'flat', amount: 100 },
+    minOrder: 499,
+    expiresOn: '2027-03-31',
+    terms: ['Minimum bag value ₹499 after product discounts.', 'One coupon per order.'],
+  },
+  {
+    code: 'CHATPATA200',
+    title: 'Flat ₹200 off',
+    description: 'Big snack haul? Take ₹200 off.',
+    rule: { kind: 'flat', amount: 200 },
+    minOrder: 1499,
+    expiresOn: '2027-01-31',
+    terms: ['Minimum bag value ₹1,499 after product discounts.', 'Cannot be combined with other coupons.'],
+  },
+  {
+    code: 'TEEKHA15',
+    title: '15% off, up to ₹300',
+    description: 'Fifteen percent off everything in the bag.',
+    rule: { kind: 'percent', percent: 15, maxDiscount: 300 },
+    minOrder: 999,
+    expiresOn: '2027-02-28',
+    terms: [
+      'Minimum bag value ₹999 after product discounts.',
+      'Maximum discount ₹300.',
+      'Discount is rounded down to the nearest rupee.',
+    ],
+  },
+  {
+    code: 'MITHAAS20',
+    title: '20% off mithai, up to ₹250',
+    description: 'For the sweet tooth. Applies to mithai only.',
+    rule: { kind: 'percent', percent: 20, maxDiscount: 250 },
+    minOrder: 600,
+    category: 'mithai',
+    expiresOn: '2027-01-15',
+    terms: [
+      'Only mithai items count towards the ₹600 minimum and the discount.',
+      'Maximum discount ₹250.',
+    ],
+  },
+  {
+    code: 'BADABAG',
+    title: '10% off, up to ₹500',
+    description: 'Stocking up for the whole family? This one scales.',
+    rule: { kind: 'percent', percent: 10, maxDiscount: 500 },
+    minOrder: 2999,
+    expiresOn: '2027-06-30',
+    terms: ['Minimum bag value ₹2,999 after product discounts.', 'Maximum discount ₹500.'],
+  },
+  {
+    code: 'DIWALI25',
+    title: '25% off, up to ₹400',
+    description: 'Our Diwali sale coupon.',
+    rule: { kind: 'percent', percent: 25, maxDiscount: 400 },
+    minOrder: 799,
+    expiresOn: '2026-11-15',
+    terms: ['Valid during the Diwali sale only.'],
+  },
+]
