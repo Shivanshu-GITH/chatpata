@@ -206,3 +206,40 @@ export function buildOrder(
     slot,
   }
 }
+
+// ---- Receipt ------------------------------------------------------------------
+
+export function formatPlacedAt(order: Order): string {
+  return new Date(order.placedAt).toLocaleString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+}
+
+/** Plain-text receipt for the Download and Share buttons. */
+export function receiptText(order: Order, money: (n: number) => string): string {
+  const t = order.totals
+  const lines = [
+    'Chatpata · Order receipt',
+    '',
+    `Order ID: ${order.id}`,
+    `Placed: ${formatPlacedAt(order)}`,
+    `Payment: ${order.methodLabel}`,
+    '',
+    'Items',
+    ...order.items.map((i) => `  ${i.qty} × ${i.name} (${i.variant})  ${money(i.lineTotal)}`),
+    '',
+    `Total MRP: ${money(t.totalMrp)}`,
+    `Discount on MRP: ${money(-t.productDiscount)}`,
+    ...(t.coupon ? [`Coupon ${t.coupon.code}: ${money(-t.coupon.discount)}`] : []),
+    `Delivery: ${t.deliveryFee === 0 ? 'Free' : money(t.deliveryFee)}`,
+    `${order.method === 'cod' ? 'To pay on delivery' : 'Amount paid'}: ${money(t.payable)}`,
+    '',
+    `Delivering to: ${order.address.name}, ${formatAddress(order.address)}`,
+    `Arriving: ${formatSlotDate(order.slot)}, ${order.slot.window}`,
+  ]
+  return lines.join('\n')
+}

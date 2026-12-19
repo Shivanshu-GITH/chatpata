@@ -7,7 +7,9 @@ import {
   deliverySlots,
   formatAddress,
   makeOrderId,
+  receiptText,
 } from './checkout'
+import { formatINR } from './money'
 import { computeTotals } from './pricing'
 
 const valid = { ...SEED_ADDRESSES[0] }
@@ -81,5 +83,21 @@ describe('buildOrder', () => {
     expect(order.totals).not.toHaveProperty('items')
     expect(order.methodLabel).toBe('UPI · Google Pay')
     expect(JSON.parse(JSON.stringify(order))).toEqual(order) // safe to persist
+  })
+})
+
+describe('receiptText', () => {
+  it('lists the order, items, totals and delivery', () => {
+    const now = new Date(2026, 11, 19, 18, 5)
+    const totals = computeTotals([{ productId: 'kaju-katli', variantId: '250g', qty: 2 }], 'PEHLIBITE', now)
+    const order = buildOrder(totals, { method: 'cod', label: 'Cash on delivery' }, valid, deliverySlots(now)[0], now, () => 0)
+    const text = receiptText(order, formatINR)
+
+    expect(text).toContain('Order ID: CP-261219-AAAA')
+    expect(text).toContain('2 × Kaju Katli (250 g)  ₹898')
+    expect(text).toContain('Coupon PEHLIBITE: −₹100')
+    expect(text).toContain('Delivery: ₹49')
+    expect(text).toContain('To pay on delivery: ₹847')
+    expect(text).toContain('Arriving: Sunday, 20 December, 8 AM – 12 PM')
   })
 })
