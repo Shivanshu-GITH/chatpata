@@ -4,7 +4,7 @@ A storefront for regional Indian snacks, built for the Quickeee engineering assi
 full purchase flow: **listing → bag → coupons → checkout → order success**. Everything runs in the
 browser: the catalogue is a mocked API, payments are simulated, and nothing is sent to a server.
 
-**Live demo:** [chatpata.vercel.app](https://chatpata.vercel.app) · **Walkthrough video:** _link added after recording_
+**Live demo:** [chatpata.vercel.app](https://chatpata.vercel.app) · **Walkthrough video:** [watch on Google Drive](https://drive.google.com/file/d/1UqWP5e9tztWkT2AOcG7bgcOYwq3alnDA/view?usp=sharing) (2:55)
 
 ![Chatpata product listing on desktop](docs/screenshots/desktop-1-listing.png)
 
