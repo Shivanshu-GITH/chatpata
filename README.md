@@ -4,13 +4,15 @@ A storefront for regional Indian snacks, built for the Quickeee engineering assi
 full purchase flow: **listing → bag → coupons → checkout → order success**. Everything runs in the
 browser: the catalogue is a mocked API, payments are simulated, and nothing is sent to a server.
 
-**Live demo:** _link added after deployment_ · **Walkthrough video:** _link added after recording_
+**Live demo:** [chatpata.vercel.app](https://chatpata.vercel.app) · **Walkthrough video:** _link added after recording_
 
+![Chatpata product listing on desktop](docs/screenshots/desktop-1-listing.png)
 
 ---
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Try it: test data](#try-it-test-data)
 - [Tech stack and why](#tech-stack-and-why)
@@ -22,6 +24,20 @@ browser: the catalogue is a mocked API, payments are simulated, and nothing is s
 - [Deployment](#deployment)
 - [Known limitations](#known-limitations)
 - [Further reading](#further-reading)
+
+---
+
+## Screenshots
+
+Captured from the live site at 1440 × 900 (desktop) and 390 × 844 (mobile).
+
+| Screen | Desktop | Mobile |
+| --- | --- | --- |
+| Listing | <img src="docs/screenshots/desktop-1-listing.png" width="420" alt="Listing on desktop"> | <img src="docs/screenshots/mobile-1-listing.png" width="160" alt="Listing on mobile"> |
+| Bag | <img src="docs/screenshots/desktop-2-bag.png" width="420" alt="Bag on desktop"> | <img src="docs/screenshots/mobile-2-bag.png" width="160" alt="Bag on mobile"> |
+| Coupons | <img src="docs/screenshots/desktop-3-coupons.png" width="420" alt="Coupons on desktop"> | <img src="docs/screenshots/mobile-3-coupons.png" width="160" alt="Coupons on mobile"> |
+| Checkout | <img src="docs/screenshots/desktop-4-checkout.png" width="420" alt="Checkout on desktop"> | <img src="docs/screenshots/mobile-4-checkout.png" width="160" alt="Checkout on mobile"> |
+| Success | <img src="docs/screenshots/desktop-5-success.png" width="420" alt="Order success on desktop"> | <img src="docs/screenshots/mobile-5-success.png" width="160" alt="Order success on mobile"> |
 
 ---
 
