@@ -41,7 +41,7 @@ export function resolveLines(lines: BagLine[]): ResolvedLine[] {
 
 export type CouponCheck =
   | { ok: true; discount: number }
-  | { ok: false; reason: string; shortfall?: number }
+  | { ok: false; reason: string; shortfall?: number; expired?: true }
 
 function endOfDay(isoDate: string): Date {
   const [y, m, d] = isoDate.split('-').map(Number)
@@ -79,7 +79,7 @@ export function couponDiscount(coupon: Coupon, base: number): number {
 /** Can this coupon be used on this bag right now? If not, says why in shopper language. */
 export function checkCoupon(coupon: Coupon, items: ResolvedLine[], now: Date): CouponCheck {
   if (isExpired(coupon, now)) {
-    return { ok: false, reason: `Expired on ${formatExpiry(coupon)}` }
+    return { ok: false, reason: `Expired on ${formatExpiry(coupon)}`, expired: true }
   }
   if (items.length === 0) {
     return { ok: false, reason: 'Add something to your bag first' }

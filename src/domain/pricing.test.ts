@@ -122,7 +122,10 @@ describe('checkCoupon', () => {
   it('rejects an expired coupon even when the bag is big enough', () => {
     const check = checkCoupon(coupon('DIWALI25'), items([katliKg(1)]), NOW)
     expect(check.ok).toBe(false)
-    if (!check.ok) expect(check.reason).toMatch(/^Expired on/)
+    if (!check.ok) {
+      expect(check.reason).toMatch(/^Expired on/)
+      expect(check.expired).toBe(true)
+    }
   })
 
   it('treats the expiry date as valid until the end of that day', () => {
